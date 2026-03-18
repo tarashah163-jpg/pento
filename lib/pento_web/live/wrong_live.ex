@@ -1,10 +1,10 @@
 defmodule PentoWeb.WrongLive do
     use PentoWeb, :live_view
-    
+
     def mount(_params, _session, socket) do
     {:ok, assign(socket, score: 0, message: "Make a guess:")}
     end
-    
+
     def render(assigns) do
     ~H"""
     <main class="px-4 py-20 sm:px-6 lg:px-8">
@@ -20,6 +20,10 @@ defmodule PentoWeb.WrongLive do
     </.link>
     <% end %>
     </h2>
+     <h2>
+        <%= @message %>
+        It's <%= time() %>
+        </h2>
     </main>
     """
     end
@@ -37,6 +41,7 @@ defmodule PentoWeb.WrongLive do
         )
     }
     end
-
+    def time do
+      DateTime.utc_now() |> to_string()
+    end
 end
-
