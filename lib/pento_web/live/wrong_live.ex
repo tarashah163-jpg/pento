@@ -4,8 +4,14 @@ defmodule PentoWeb.WrongLive do
   use PentoWeb, :live_view
 
   def mount(_params, _session, socket) do
+    user=socket.assigns.current_scope.user
     random_number = Enum.random(1..10)
-    {:ok, assign(socket, correct_number: random_number, score: 0, message: "Make a guess:")}
+    {:ok, assign(
+      socket,
+      correct_number: random_number,
+      score: 0,
+      message: "Make a guess:",
+      current_user: user)}
   end
 
   def render(assigns) do
@@ -14,6 +20,9 @@ defmodule PentoWeb.WrongLive do
       <h1 class="mb-4 text-4xl font-extrabold">Your score: {@score}</h1>
       <h2>
         {@message}
+      </h2>
+      <h2>
+      Hi {@current_user.username}!
       </h2>
       <br />
       <h2>

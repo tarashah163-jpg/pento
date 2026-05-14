@@ -8,7 +8,7 @@ defmodule Pento.Accounts.User do
     field :hashed_password, :string, redact: true
     field :confirmed_at, :utc_datetime
     field :authenticated_at, :utc_datetime, virtual: true
-
+    field :username, :string
     timestamps(type: :utc_datetime)
   end
 
@@ -23,12 +23,17 @@ defmodule Pento.Accounts.User do
       uniqueness of the email, useful when displaying live validations.
       Defaults to `true`.
   """
+
   def email_changeset(user, attrs, opts \\ []) do
     user
     |> cast(attrs, [:email])
     |> validate_email(opts)
   end
-
+  def username_changeset(user, attrs, opts \\[]) do
+    user
+    |> cast(attrs, [:username])
+    |> validate_username(opts)
+end
   defp validate_email(changeset, opts) do
     changeset =
       changeset
@@ -46,6 +51,25 @@ defmodule Pento.Accounts.User do
     else
       changeset
     end
+  end
+ defp validate_username(changeset, opts) do
+    changeset =
+      changeset
+      |> validate_required([:username])
+      |> validate_format(:username, ~r/^[^@,;\s]+$/,
+        message: "must have no spaces or @ , ;"
+      )
+      |> validate_length(:username, max: 200)
+
+    if Keyword.get(opts, :validate_unique, true) do
+      changeset
+      |> unsafe_validate_unique(:username, Pento.Repo)
+      |> unique_constraint(:username)
+
+    else
+      changeset
+    end
+
   end
 
   defp validate_email_changed(changeset) do

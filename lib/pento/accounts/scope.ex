@@ -20,6 +20,7 @@ defmodule Pento.Accounts.Scope do
 
   defstruct user: nil
 
+
   @doc """
   Creates a scope for the given user.
 

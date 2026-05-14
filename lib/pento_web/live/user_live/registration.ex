@@ -23,14 +23,19 @@ defmodule PentoWeb.UserLive.Registration do
         </div>
 
         <.form for={@form} id="registration_form" phx-submit="save" phx-change="validate">
+         <.input
+            field={@form[:username]}
+            type="text"
+            label="Username"
+            required
+            phx-mounted={JS.focus()}
+            />
           <.input
             field={@form[:email]}
             type="email"
             label="Email"
-            autocomplete="username"
             required
-            phx-mounted={JS.focus()}
-          />
+            />
 
           <.button phx-disable-with="Creating account..." class="btn btn-primary w-full">
             Create an account
