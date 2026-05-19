@@ -1,2 +1,29 @@
 cant see some of the options in iex pebnto accounts
-The book says "auth"/. I cant find any such repository
+These are some of the errors I encountered and how I solved them when I was trying tomexecute page 98:
+* (MatchError) no match of right hand side value:
+
+    {:error,
+     #Ecto.Changeset<
+       action: :insert,
+       changes: %{email: "seed@example.com"},
+       errors: [username: {"can't be blank", [validation: :required]}],
+       data: #Pento.Accounts.User<>,
+       valid?: false,
+
+       I got rid of this by adding a username field
+
+Now i have this
+
+(UndefinedFunctionError) function Pento.Accounts.get_scope_for_user/1 is undefined or private
+    (pento 0.1.0) Pento.Accounts.get_scope_for_user(8)
+    priv/repo/seeds.exs:11: (file)
+    (elixir 1.19.5) lib/code.ex:1613: Code.require_file/2
+    (mix 1.19.5) lib/mix/tasks/run.ex:167: Mix.Tasks.Run.run/5
+    (mix 1.19.5) lib/mix/tasks/run.ex:106: Mix.Tasks.Run.run/1
+    (mix 1.19.5) lib/mix/task.ex:499: anonymous fn/3 in Mix.Task.run_task/5
+    (mix 1.19.5) lib/mix/cli.ex:129: Mix.CLI.run_task/2
+    /opt/homebrew/bin/mix:7: (file)
+
+    I think the function is not parr of the pento/accounts.ex file maybe because of the version. i will try to find out how to solve this.
+
+https://pragprog.com/cms/errata/phoenix14-errata/

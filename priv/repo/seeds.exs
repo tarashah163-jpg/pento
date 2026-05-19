@@ -1,4 +1,50 @@
-# Script for populating the database. You can run it as:
+alias Pento.{Accounts, Catalog}
+
+#create a seed user for developement
+{:ok, user} = Accounts.register_user(%{
+  email: "seed@example.com",
+  username: "seed",
+  password: "password123password123"
+  })
+
+#get the scope for this user
+scope = Accounts.get_scope_for_user(user.id)
+#create sample products using the scope-aware context
+products = [
+  %{
+    name: "Chess",
+    description: "the classic strategy game",
+    unit_price: 10.00,
+    sku: 123456
+  },
+  %{
+  name: "Checkers",
+  description: "A classic board game",
+  unit_price: 8.00,
+  sku: 1234567
+  },
+  %{
+  name: "Backgammon",
+  description: "An ancient strategy game",
+  unit_price: 15.00,
+  sku: 9876543
+  }
+]
+Enum.each(products, fn product_attrs ->
+ {:ok, product} = Catalog.create_product(scope, product_attrs)
+ IO.puts("Created product: #{product.name}")
+end)
+
+
+
+
+
+
+
+
+
+
+#This is a Script for populating the database. You can run it as:
 #
 #     mix run priv/repo/seeds.exs
 #
