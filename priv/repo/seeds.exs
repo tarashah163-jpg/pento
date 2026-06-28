@@ -8,7 +8,7 @@ alias Pento.{Accounts, Catalog}
   })
 
 #get the scope for this user
-scope = Accounts.get_scope_for_user(user.id)
+scope = Accounts.Scope.for_user(user)
 #create sample products using the scope-aware context
 products = [
   %{

@@ -21,4 +21,41 @@ defmodule Pento.Catalog.Product do
     |> unique_constraint(:sku)
     |> put_change(:user_id, user_scope.user.id)
   end
+
+  def check_markdown(changeset, current_price) do
+    new_price = get_field(changeset, :unit_price)
+    if new_price < current_price do
+      changeset
+    else
+      add_error(changeset, :unit_price, "is not discounted")
+    end
+  end
+  def markdown_changeset(product, attrs, user_scope)do
+    product
+    |> cast(attrs, [:unit_price])
+    |> validate_required([:unit_price])
+    |> check_markdown(product.unit_price)
+    |> put_change(:user_id, user_scope.user.id)
+  end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 end
